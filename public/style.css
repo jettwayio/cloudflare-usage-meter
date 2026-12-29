@@ -1,0 +1,68 @@
+:root{color-scheme:light dark;--bg:#f6f6f3;--card:#fcfcfb;--ink:#1a1a18;--mute:#5f5e58;--line:#e2e1db;--track:#e9e8e2;--bar:#2a78d6;--warn:#b45309;--bad:#c02a2a;--good:#2f7d32}
+@media(prefers-color-scheme:dark){:root{--bg:#121211;--card:#1a1a19;--ink:#f2f1ec;--mute:#a9a79e;--line:#32312d;--track:#2c2b28;--bar:#3987e5;--warn:#f0a940;--bad:#f07878;--good:#7cc47f}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px}p{margin:0 0 8px}
+.muted{color:var(--mute)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.tools,.seg{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tools a{color:inherit}
+.seg{gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:38px}
+button{cursor:pointer}button:disabled{opacity:.6;cursor:wait}
+.seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:2px solid var(--bar);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:20px}
+.top{display:grid;grid-template-columns:1.1fr 1.1fr 1.4fr;gap:24px}
+.big{font-size:32px;font-weight:650;line-height:1.2;letter-spacing:-.01em}
+.track{position:relative;height:8px;border-radius:4px;background:var(--track);overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:4px}
+.track i.proj{opacity:.35}
+.cycle{margin:12px 0 6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th{font-weight:500;color:var(--mute);font-size:13px;text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}th.num{text-align:right}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{padding-left:0}td:last-child,th:last-child{padding-right:0}
+tr.group td{padding-top:18px;font-weight:600;border-bottom:0;padding-bottom:2px}
+.link{border:0;background:none;padding:4px 0;min-height:0;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link[aria-pressed=true]{font-weight:600;text-decoration-color:var(--bar)}
+.barcell{min-width:150px;width:26%}.barcell .small{display:flex;justify-content:space-between;margin-top:3px}
+.warn{color:var(--warn)}.bad{color:var(--bad)}.good{color:var(--good)}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--mute);font-size:12px}svg .grid{stroke:var(--line)}svg .b{fill:var(--bar)}svg .hit{fill:transparent}svg .hit:hover+.b,svg g:focus .b{opacity:.7}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:13px;z-index:9;white-space:nowrap}
+form.login{max-width:360px;margin:14vh auto 0;display:grid;gap:12px}.notice{border-left:3px solid var(--warn);padding-left:12px;margin-bottom:20px}
+details summary{cursor:pointer}ul{margin:8px 0;padding-left:20px}
+@media(max-width:760px){.top{grid-template-columns:1fr;gap:18px}main{padding:18px 14px 48px}.hide{display:none}.card{padding:16px}.barcell{min-width:120px}}
+
+h3{font-size:.95rem;margin:16px 0 4px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+svg .prev{fill:none;stroke:var(--warn);stroke-width:2;pointer-events:none}
+.budget{display:flex;align-items:center;gap:8px;margin:10px 0 4px}.budget input{width:110px;min-height:32px;padding:4px 8px}
+
+p.muted a{color:inherit}
+.notice.update{border-color:var(--bar)}.notice.update a{color:inherit}
+
+/* Narrow screens: rows become blocks instead of scrolling sideways. */
+@media(max-width:860px){
+.scroll table,.scroll tbody,.scroll td{display:block}
+.scroll thead,.scroll tr:has(th){display:none}
+.scroll tr{display:grid;grid-template-columns:minmax(0,1fr);column-gap:28px;padding:10px 0;border-bottom:1px solid var(--line)}
+.scroll tr:last-child{border-bottom:0}
+.scroll tr.group{padding:14px 0 0;border-bottom:0}
+.scroll td,.scroll td:first-child,.scroll td:last-child{border:0;padding:2px 0;width:auto;min-width:0;text-align:right;white-space:normal;overflow-wrap:anywhere}
+.scroll td:first-child,.scroll td[colspan],.scroll td.barcell{grid-column:1/-1;text-align:left}
+.scroll td:first-child{font-weight:600}
+.scroll td.hide{display:block}
+.scroll td[data-label]:not(.barcell)::before{content:attr(data-label);float:left;margin-right:12px;color:var(--mute);font-size:13px;font-weight:400;text-align:left}
+.scroll td.barcell{padding:6px 0}
+.link{min-height:32px}
+}
+@media(min-width:560px) and (max-width:860px){.scroll tr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Loading: a spinner, and grey shapes where the figures will be. */
+.spinner{display:inline-block;width:.9em;height:.9em;margin-right:8px;vertical-align:-.1em;border:2px solid var(--line);border-top-color:var(--bar);border-radius:50%;animation:spin .8s linear infinite}
+.sk{display:block;width:55%;height:14px;margin:8px 0;border-radius:6px;background:linear-gradient(100deg,var(--track) 40%,var(--line) 50%,var(--track) 60%) 0 0/300% 100%;animation:shine 1.4s linear infinite}
+.sk.big{width:40%;height:34px}.sk.wide{width:100%}.rows .sk{margin:18px 0}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.spinner,.sk{animation:none}}
